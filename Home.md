@@ -8,7 +8,7 @@
 
 1. yum install vim
 
-1  yum install wget
+1.  yum install wget
 
 1. change the .ssh/config file to match server where repos shall be updated from.
 
