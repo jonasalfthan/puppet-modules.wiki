@@ -32,10 +32,12 @@
   1. sudo yum install -y apache-maven
   1. mvn --version
 
+Good to know how to do:
 1. allow root user to log in: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/V2V_Guide/Preperation_Before_the_P2V_Migration-Enable_Root_Login_over_SSH.html
-1. cd /var/lib/startuple-be && rsync --ignore-existing --recursive root@gonogo:/var/lib/anttiproject-be/  .
+1. when / if we want to sync over some pictures
+  1. cd /var/lib/gonogo-be && rsync --ignore-existing --recursive root@gonogo:/var/lib/gonogo-be/  .
+
 1. copy db genom dump och restore
-1. copy bin folder to /var/www/html/startuple/bin
 1. enable httpd to speak freely:/usr/sbin/setsebool httpd_can_network_connect true
 1. done
  
