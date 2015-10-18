@@ -38,6 +38,7 @@ Good to know how to do:
   1. cd /var/lib/gonogo-be && rsync --ignore-existing --recursive root@gonogo:/var/lib/gonogo-be/  .
 
 1. copy db genom dump och restore
+  1. C:\Program Files (x86)\pgAdmin III\1.20\pg_dump.exe --host <gonogoaddress> --port 5432 --username "gonogo" --no-password  --format custom --blobs --verbose --file "gonogo" "gonogo"
 1. enable httpd to speak freely:/usr/sbin/setsebool httpd_can_network_connect true
 1. done
  
