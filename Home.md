@@ -32,11 +32,6 @@
   1. sudo yum install -y apache-maven
   1. mvn --version
 
-Good to know how to do:
-1. allow root user to log in: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/V2V_Guide/Preperation_Before_the_P2V_Migration-Enable_Root_Login_over_SSH.html
-1. when / if we want to sync over some pictures
-  1. cd /var/lib/gonogo-be && rsync --ignore-existing --recursive root@gonogo:/var/lib/gonogo-be/  .
-
 1. copy db genom dump och restore
   1. C:\Program Files (x86)\pgAdmin III\1.20\pg_dump.exe --host <gonogoaddress> --port 5432 --username "gonogo" --no-password  --format custom --blobs --verbose --file "gonogo" "gonogo"
 1. enable httpd to speak freely:/usr/sbin/setsebool httpd_can_network_connect true
@@ -54,6 +49,11 @@ från http://clearthehaze.com/2014/09/dropwizard-ssl/
 
  
 ## for reference only: (we wrote our oen class for apache) Installing puppet class for apache vhosts and settings:
+Good to know how to do:
+1. allow root user to log in: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/V2V_Guide/Preperation_Before_the_P2V_Migration-Enable_Root_Login_over_SSH.html
+1. when / if we want to sync over some pictures
+  1. cd /var/lib/gonogo-be && rsync --ignore-existing --recursive root@gonogo:/var/lib/gonogo-be/  .
+
 
 https://forge.puppetlabs.com/puppetlabs/apache
 
