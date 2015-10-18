@@ -1,5 +1,5 @@
 ## guide to set up a gonogo using puppet stand alone 
-
+ON SERVER
 1. sudo rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
 
 1. yum install puppet
@@ -32,9 +32,9 @@
   1. sudo yum install -y apache-maven
   1. mvn --version
 
-1. copy db genom dump och restore
+1. (on windows computer that has access to old db) copy db genom dump och restore using a 'correctly setup pgAdmin' (in below case windows)
   1. C:\Program Files (x86)\pgAdmin III\1.20\pg_dump.exe --host <gonogoaddress> --port 5432 --username "gonogo" --no-password  --format custom --blobs --verbose --file "gonogo" "gonogo"
-1. enable httpd to speak freely:/usr/sbin/setsebool httpd_can_network_connect true
+1. (back to server) enable httpd to speak freely:/usr/sbin/setsebool httpd_can_network_connect true
 1. compile start application and tail log file:  /tmp/gonogo-be.sh
 1. finallize https setup with a certificate in place:
   1. cp <git checkout patch>/gonogo-be/src/main/resources/cert/keystore.jks /root/cert/
