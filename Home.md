@@ -20,12 +20,12 @@
 
 1. setup some manual stuff: like passwords for users and allow password authentication
 
-1. install maven. not in a yum repo
+1. install maven. not in a yum repo:
+  1. sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
+  1. sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
+  1. sudo yum install -y apache-maven
+  1. mvn --version
 
-1. sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
-1. sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
-1. sudo yum install -y apache-maven
-1. mvn --version
 1. allow root user to log in: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/V2V_Guide/Preperation_Before_the_P2V_Migration-Enable_Root_Login_over_SSH.html
 1. cd /var/lib/startuple-be && rsync --ignore-existing --recursive root@gonogo:/var/lib/anttiproject-be/  .
 1. copy db genom dump och restore
