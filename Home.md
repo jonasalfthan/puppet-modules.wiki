@@ -16,7 +16,7 @@
 
 1. puppet module install puppetlabs-postgresql
 
-1. puppet apply /etc/puppet/modules/anttiprojecttrigger/manifests/init.pp
+1. puppet apply /etc/puppet/modules/gonogotrigger/manifests/init.pp
 
 1. setup some manual stuff: like passwords for users and allow password authentication as root
   1. passwd jonas
