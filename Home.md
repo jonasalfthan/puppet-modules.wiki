@@ -40,7 +40,9 @@ Good to know how to do:
 1. copy db genom dump och restore
   1. C:\Program Files (x86)\pgAdmin III\1.20\pg_dump.exe --host <gonogoaddress> --port 5432 --username "gonogo" --no-password  --format custom --blobs --verbose --file "gonogo" "gonogo"
 1. enable httpd to speak freely:/usr/sbin/setsebool httpd_can_network_connect true
-1. done
+1. compile start application and tail log file:  /tmp/gonogo-be.sh
+1. should be done now
+
  
 (for reference only: (we wrote our oen class for apache) Installing puppet class for apache vhosts and settings:
 
