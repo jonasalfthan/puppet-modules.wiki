@@ -46,6 +46,12 @@ Good to know how to do:
 
 1. should be done now
 
+att skapa cert:
+från http://clearthehaze.com/2014/09/dropwizard-ssl/
+  1. keytool -genkey -alias selfsigned -keyalg RSA -keystore keystore.jks -keysize 2048
+  1. keytool -export -alias selfsigned -file selfsigned.crt -keystore keystore.jks
+  1. cd /etc/java/security/security.d && keytool -import -trustcacerts -alias selfsigned -file $SSL_FOLDER/selfsigned.crt -keystore cacerts 
+
  
 (for reference only: (we wrote our oen class for apache) Installing puppet class for apache vhosts and settings:
 
