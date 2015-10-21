@@ -48,8 +48,7 @@ ON SERVER
   1. goto /usr/lib/jvm/java-1.7.0-openjdk-1.7.0.85-2.6.1.2.el7_1.x86_64/jre/lib/security/
 cacerts
   1. keytool -import -trustcacerts -file /root/ -keystore [keystore_name_here] -alias [keyentry_name_here]
-     1. keytool -import -trustcacerts -file /root/cert/trial-ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.cert -keystore cacerts
-     1. keytool -import -trustcacerts -file /root/cert/Thawte-Trial-Secure-Server-Intermediate-CA -keystore cacerts --alias thawtetesrcaroot
+     1. keytool -import -trustcacerts -file /root/cert/trial-ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.cert -keystore cacerts --alias trialcert
      1. keytool -import -trustcacerts -file /root/cert/Thawte-Trial-Secure-Server-Intermediate-CA -keystore cacerts  --alias thawteTrial
      1. keytool -import -trustcacerts -file /root/cert/Thawte-Test-CA-Root-certificate -keystore cacerts  --alias thawtetesrcaroot
 
