@@ -41,12 +41,17 @@ ON SERVER
 
 1. should be done now
 
-## create a csr file
+## create a csr file send it to a CA and install the cert
   1. openssl req -new -newkey rsa:2048 -nodes -keyout ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.key -out ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.csr
   1. sign it by a CA: https://ssl-certificate-center.thawte.com/ pay.. (these guys offer 21 days for free though)
   1. get the certificates from https://ssl-certificate-center.thawte.com/process/retail/console_login?application_locale=THAWTE_US
   1. goto /usr/lib/jvm/java-1.7.0-openjdk-1.7.0.85-2.6.1.2.el7_1.x86_64/jre/lib/security/
 cacerts
+  1. keytool -import -trustcacerts -file /root/ -keystore [keystore_name_here] -alias [keyentry_name_here]
+     1. keytool -import -trustcacerts -file /root/cert/trial-ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.cert -keystore cacerts
+     1. keytool -import -trustcacerts -file /root/cert/Thawte-Trial-Secure-Server-Intermediate-CA -keystore cacerts --alias thawtetesrcaroot
+     1. keytool -import -trustcacerts -file /root/cert/Thawte-Trial-Secure-Server-Intermediate-CA -keystore cacerts  --alias thawteTrial
+     1. keytool -import -trustcacerts -file /root/cert/Thawte-Test-CA-Root-certificate -keystore cacerts  --alias thawtetesrcaroot
 
  
 (alternatively from http://clearthehaze.com/2014/09/dropwizard-ssl/
