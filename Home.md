@@ -41,11 +41,18 @@ ON SERVER
 
 1. should be done now
 
-## att skapa cert:
-från http://clearthehaze.com/2014/09/dropwizard-ssl/
+## create a csr file
+  1. openssl req -new -newkey rsa:2048 -nodes -keyout ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.key -out ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.csr
+  1. sign it by a CA: https://ssl-certificate-center.thawte.com/ pay.. (these guys offer 21 days for free though)
+  1. get the certificates from https://ssl-certificate-center.thawte.com/process/retail/console_login?application_locale=THAWTE_US
+  1. goto /usr/lib/jvm/java-1.7.0-openjdk-1.7.0.85-2.6.1.2.el7_1.x86_64/jre/lib/security/
+cacerts
+
+ 
+(alternatively from http://clearthehaze.com/2014/09/dropwizard-ssl/
   1. keytool -genkey -alias selfsigned -keyalg RSA -keystore keystore.jks -keysize 2048
   1. keytool -export -alias selfsigned -file selfsigned.crt -keystore keystore.jks
-  1. cd /etc/java/security/security.d && keytool -import -trustcacerts -alias selfsigned -file $SSL_FOLDER/selfsigned.crt -keystore cacerts 
+  1. cd /etc/java/security/security.d && keytool -import -trustcacerts -alias selfsigned -file) $SSL_FOLDER/selfsigned.crt -keystore cacerts 
 
  
 ## for reference only: (we wrote our oen class for apache) Installing puppet class for apache vhosts and settings:
