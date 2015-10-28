@@ -46,6 +46,7 @@ ON SERVER
   1. sign it by a CA: https://ssl-certificate-center.thawte.com/ pay.. (these guys offer 21 days for free though)
   1. get the certificates from https://ssl-certificate-center.thawte.com/process/retail/console_login?application_locale=THAWTE_US
   1. goto /usr/lib/jvm/java-1.7.0-openjdk-1.7.0.85-2.6.1.2.el7_1.x86_64/jre/lib/security/
+  (which symlinks to /etc/pki/ca-trust/extracted/java)
 cacerts
   1. keytool -import -trustcacerts -file /root/ -keystore [keystore_name_here] -alias [keyentry_name_here]
      1. keytool -import -trustcacerts -file /root/cert/trial-ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.cert -keystore cacerts --alias trialcert
