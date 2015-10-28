@@ -60,16 +60,17 @@ cacerts
   1. cd /etc/java/security/security.d && keytool -import -trustcacerts -alias selfsigned -file) $SSL_FOLDER/selfsigned.crt -keystore cacerts 
 
  
-## for reference only: (we wrote our oen class for apache) Installing puppet class for apache vhosts and settings:
-Good to know how to do:
+## for reference only: (we wrote our own class for Apache) 
+Installing puppet class for Apache vhosts and settings:
+https://forge.puppetlabs.com/puppetlabs/apache
+-.puppet module install puppetlabs-apache
+
+##Good to know how to do:
 1. allow root user to log in: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/V2V_Guide/Preperation_Before_the_P2V_Migration-Enable_Root_Login_over_SSH.html
 1. when / if we want to sync over some pictures
   1. cd /var/lib/gonogo-be && rsync --ignore-existing --recursive root@gonogo:/var/lib/gonogo-be/  .
 
 
-https://forge.puppetlabs.com/puppetlabs/apache
-
--.puppet module install puppetlabs-apache
 
 https://docs.puppetlabs.com/guides/install_puppet/install_el.html
 
