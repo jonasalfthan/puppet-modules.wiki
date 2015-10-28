@@ -53,7 +53,10 @@ cacerts
      1. keytool -import -trustcacerts -file /root/cert/Thawte-Trial-Secure-Server-Intermediate-CA -keystore cacerts  --alias thawteTrial
      1. keytool -import -trustcacerts -file /root/cert/Thawte-Test-CA-Root-certificate -keystore cacerts  --alias thawtetesrcaroot
 
- 
+test this instead:
+https://search.thawte.com/support/ssl-digital-certificates/index?page=content&id=so3186
+
+
 (alternatively from http://clearthehaze.com/2014/09/dropwizard-ssl/
   1. keytool -genkey -alias selfsigned -keyalg RSA -keystore keystore.jks -keysize 2048
   1. keytool -export -alias selfsigned -file selfsigned.crt -keystore keystore.jks
