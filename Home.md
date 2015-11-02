@@ -53,7 +53,7 @@ cacerts
      1. keytool -import -trustcacerts -file /root/cert/Thawte-Trial-Secure-Server-Intermediate-CA -keystore cacerts  --alias thawteTrial
      1. keytool -import -trustcacerts -file /root/cert/Thawte-Test-CA-Root-certificate -keystore cacerts  --alias thawtetesrcaroot
 
-test this instead:
+In the end I followed this instead:
 https://search.thawte.com/support/ssl-digital-certificates/index?page=content&id=so3186
 
 
@@ -61,8 +61,34 @@ https://search.thawte.com/support/ssl-digital-certificates/index?page=content&id
   1. keytool -genkey -alias selfsigned -keyalg RSA -keystore keystore.jks -keysize 2048
   1. keytool -export -alias selfsigned -file selfsigned.crt -keystore keystore.jks
   1. cd /etc/java/security/security.d && keytool -import -trustcacerts -alias selfsigned -file) $SSL_FOLDER/selfsigned.crt -keystore cacerts 
+  1. then limit the supported cipher suits to these:
+        - TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+       - TLS_RSA_WITH_AES_128_CBC_SHA
+       - TLS_RSA_WITH_AES_128_CBC_SHA
+       - TLS_RSA_WITH_AES_256_CBC_SHA
+       - TLS_ECDH_ECDSA_WITH_RC4_128_SHA
+       - TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA
+       - TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA
+       - TLS_ECDH_RSA_WITH_RC4_128_SHA
+       - TLS_ECDH_RSA_WITH_AES_128_CBC_SHA
+       - TLS_ECDH_RSA_WITH_AES_256_CBC_SHA
+       - TLS_ECDHE_ECDSA_WITH_RC4_128_SHA
+       - TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+       - TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+       - TLS_ECDHE_RSA_WITH_RC4_128_SHA
+       - TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+       - TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+       - TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA
+       - TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA
+       - TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA
+       - TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA
+       - TLS_ECDH_ECDSA_WITH_NULL_SHA
+       - TLS_ECDH_RSA_WITH_NULL_SHA
+       - TLS_ECDHE_ECDSA_WITH_NULL_SHA
+       - TLS_ECDHE_RSA_WITH_NULL_SHA
 
- 
+
+
 ## for reference only: (we wrote our own class for Apache) 
 Installing puppet class for Apache vhosts and settings:
 https://forge.puppetlabs.com/puppetlabs/apache
