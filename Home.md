@@ -44,10 +44,14 @@ cacerts
 
 In the end I might have followed this instead:
 https://search.thawte.com/support/ssl-digital-certificates/index?page=content&id=so3186
-
   1. keytool -genkey -alias gonogo -keyalg RSA -keystore /root/cert/gonogo/keystore.jks -keysize 2048
-  1. keytool -export -alias gonogo -file /root/cert/gonogo.crt -keystore /root/cert/gonogo/keystore.jks
-  1. cd /etc/pki/ca-trust/extracted/java && keytool -import -trustcacerts -alias gonogo -file /root/cert/gonogo/selfsigned.crt -keystore cacerts 
+  1. self signed 
+    1. keytool -export -alias gonogo -file /root/cert/gonogo.crt -keystore /root/cert/gonogo/gonogo.jks
+  1. CA signed
+    1.  keytool -certreq -keystore /root/cert/gonogo/gonogo.jks -alias gonogo -file /root/cert/gonogo.csr
+    1.  pay a CA and get a crt file back that can be installed below
+  1. cd /etc/pki/ca-trust/extracted/java && keytool -import -trustcacerts -alias gonogo -file /root/cert/gonogo/gonogo.crt -keystore cacerts 
+
   1. then limit the supported cipher suits to these:
         - TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
        - TLS_RSA_WITH_AES_128_CBC_SHA
