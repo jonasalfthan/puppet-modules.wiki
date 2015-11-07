@@ -36,28 +36,15 @@ ON SERVER
   1. C:\Program Files (x86)\pgAdmin III\1.20\pg_dump.exe --host <gonogoaddress> --port 5432 --username "gonogo" --no-password  --format custom --blobs --verbose --file "gonogo" "gonogo"
 1. (back to server) enable httpd to speak freely:/usr/sbin/setsebool httpd_can_network_connect true
 1. compile start application and tail log file:  /tmp/gonogo-be.sh
-1. finallize https setup with a certificate in place:
-  1. cp <git checkout patch>/gonogo-be/src/main/resources/cert/keystore.jks /root/cert/
-
-1. should be done now
 
 ## create a csr file send it to a CA and install the cert
-  1. openssl req -new -newkey rsa:2048 -nodes -keyout ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.key -out ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.csr
-  1. sign it by a CA: https://ssl-certificate-center.thawte.com/ pay.. (these guys offer 21 days for free though)
-  1. get the certificates from https://ssl-certificate-center.thawte.com/process/retail/console_login?application_locale=THAWTE_US
   1. goto /usr/lib/jvm/java-1.7.0-openjdk-1.7.0.85-2.6.1.2.el7_1.x86_64/jre/lib/security/
   (which symlinks to /etc/pki/ca-trust/extracted/java)
 cacerts
-  1. keytool -import -trustcacerts -file /root/ -keystore [keystore_name_here] -alias [keyentry_name_here]
-     1. keytool -import -trustcacerts -file /root/cert/trial-ec2-52-28-10-153.eu-central-1.compute.amazonaws.com.cert -keystore cacerts --alias trialcert
-     1. keytool -import -trustcacerts -file /root/cert/Thawte-Trial-Secure-Server-Intermediate-CA -keystore cacerts  --alias thawteTrial
-     1. keytool -import -trustcacerts -file /root/cert/Thawte-Test-CA-Root-certificate -keystore cacerts  --alias thawtetesrcaroot
 
-In the end I followed this instead:
+In the end I might have followed this instead:
 https://search.thawte.com/support/ssl-digital-certificates/index?page=content&id=so3186
 
-
-(alternatively from http://clearthehaze.com/2014/09/dropwizard-ssl/
   1. keytool -genkey -alias selfsigned -keyalg RSA -keystore keystore.jks -keysize 2048
   1. keytool -export -alias selfsigned -file selfsigned.crt -keystore keystore.jks
   1. cd /etc/java/security/security.d && keytool -import -trustcacerts -alias selfsigned -file) $SSL_FOLDER/selfsigned.crt -keystore cacerts 
