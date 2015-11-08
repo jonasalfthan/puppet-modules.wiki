@@ -41,9 +41,11 @@ ON SERVER
   1. goto /usr/lib/jvm/java-1.7.0-openjdk-1.7.0.85-2.6.1.2.el7_1.x86_64/jre/lib/security/
   (which symlinks to /etc/pki/ca-trust/extracted/java)
 cacerts
+http://www.thawte.nl/en/support/manuals/java/java+based+webserver/keytool+commands/
 
-In the end I might have followed this instead:
-https://search.thawte.com/support/ssl-digital-certificates/index?page=content&id=so3186
+Generate a Java keystore and key pair
+keytool -genkey -alias mydomain -keyalg RSA -keystore keystore.jks
+
   1. keytool -genkey -alias gonogo -keyalg RSA -keystore /root/cert/gonogo/keystore.jks -keysize 2048
   1. self signed 
     1. keytool -export -alias gonogo -file /root/cert/gonogo.crt -keystore /root/cert/gonogo/gonogo.jks
